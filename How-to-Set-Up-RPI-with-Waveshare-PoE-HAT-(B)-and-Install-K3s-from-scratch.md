@@ -1,4 +1,4 @@
-# How to setup RPI with Waveshare PoE HAT (B) and Install K3s from scratch
+# How to Set Up RPI with Waveshare PoE HAT (B) and Install K3s from scratch
 
 ## Update Packages
 
@@ -8,7 +8,7 @@ sudo apt update && sudo apt upgrade -y
 
 ## Enable I2C Interface
 
-Enable I2C Interface following the official [guide](https://www.waveshare.com/wiki/PoE_HAT_(B)).
+Follow the official [guide](https://www.waveshare.com/wiki/PoE_HAT_(B)) to enable the I2C Interface.
 
 ```
 sudo raspi-config
@@ -19,7 +19,7 @@ sudo reboot
 
 ## Install WiringPi
 
-Check the latest version at [https://github.com/WiringPi/WiringPi/releases](https://github.com/WiringPi/WiringPi/releases).
+Check for the latest version at [https://github.com/WiringPi/WiringPi/releases](https://github.com/WiringPi/WiringPi/releases).
 
 ```
 cd /tmp
@@ -49,7 +49,7 @@ git clone https://github.com/siutsin/Waveshare_PoE_HAT-B.git && bash Waveshare_P
 
 ## Set static IP for the wireless interface
 
-Get router's IP address. Take the address after "default via".
+Obtain the router's IP address. Take the address after "default via".
 
 ```
 ip r
@@ -66,14 +66,14 @@ static domain_name_servers=192.168.1.254
 
 ## Master Node
 
-> This is not HA setup - 1 master and 2 worker nodes
+> Note: This is not a High Availability (HA) setup; it consists of 1 master and 2 worker nodes.
 
 Install master node
 
 * Bind master node IP Address
 * Disable Traefik
 * Enable secrets encryption
-* chomod of the kubeconfig
+* chmod for the kubeconfig
 
 ```
 curl -sfL https://get.k3s.io | INSTALL_K3S_EXEC="--bind-address 192.168.1.150" sh -s - --disable traefik --secrets-encryption --write-kubeconfig-mode=644
@@ -82,7 +82,7 @@ curl -sfL https://get.k3s.io | INSTALL_K3S_EXEC="--bind-address 192.168.1.150" s
 ## Worker Node
 
 
-Get `node-token`.
+Retrieve the `node-token`.
 
 ```
 sudo cat /var/lib/rancher/k3s/server/node-token
