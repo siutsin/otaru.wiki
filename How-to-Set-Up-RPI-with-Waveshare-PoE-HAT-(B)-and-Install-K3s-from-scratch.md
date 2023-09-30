@@ -72,6 +72,7 @@ Install master node
 
 * Bind master node IP Address
 * Disable Traefik
+* Disable ServiceLB
 * Enable secrets encryption
 * chmod for the kubeconfig
 
