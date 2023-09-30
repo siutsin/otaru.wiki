@@ -76,7 +76,7 @@ Install master node
 * chmod for the kubeconfig
 
 ```
-curl -sfL https://get.k3s.io | INSTALL_K3S_EXEC="--bind-address 192.168.1.150" sh -s - --disable traefik --secrets-encryption --write-kubeconfig-mode=644
+curl -sfL https://get.k3s.io | INSTALL_K3S_EXEC="--bind-address 192.168.1.150" sh -s - --disable traefik --disable=servicelb --secrets-encryption --write-kubeconfig-mode=644
 ```
 
 ## Worker Node
