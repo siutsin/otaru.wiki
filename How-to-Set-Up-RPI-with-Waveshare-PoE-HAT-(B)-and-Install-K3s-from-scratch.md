@@ -71,8 +71,8 @@ static domain_name_servers=192.168.1.254
 Install master node
 
 * Bind master node IP Address
-* Disable Traefik
-* Disable ServiceLB
+* Disable Traefik - use Istio Ingress Gateway instead
+* Disable ServiceLB - use MetalLB instead
 * Enable secrets encryption
 * chmod for the kubeconfig
 
