@@ -1,9 +1,15 @@
 # How to Set Up RPI with Waveshare PoE HAT (B) and Install K3s from scratch
 
-## Update Packages
+## Update and Install Packages
 
 ```
-sudo apt update && sudo apt upgrade -y
+sudo apt update && sudo apt upgrade -y && sudo apt install open-iscsi -y && sudo apt autoremove -y
+```
+
+## Install Python Library
+
+```
+sudo apt update && sudo apt install python3-pip -y && sudo pip install RPi.GPIO && sudo apt install python3-smbus -y && sudo apt autoremove -y
 ```
 
 ## Enable I2C Interface
@@ -32,12 +38,6 @@ wget https://github.com/WiringPi/WiringPi/releases/download/2.61-1/wiringpi-2.61
 cd /tmp
 wget -qO- http://www.airspayce.com/mikem/bcm2835/bcm2835-1.73.tar.gz | tar xvz
 cd bcm2835-1.73 && sudo ./configure && sudo make && sudo make check && sudo make install && cd /tmp
-```
-
-## Install Python Library
-
-```
-sudo apt update && sudo apt install python3-pip && sudo pip install RPi.GPIO && sudo apt install python3-smbus && sudo apt autoremove -y
 ```
 
 ## Display Info on OLED Display
